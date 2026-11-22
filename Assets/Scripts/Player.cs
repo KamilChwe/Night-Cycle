@@ -1,16 +1,12 @@
 ﻿using UnityEngine;
-
-namespace Assets.Scripts
+public class Player : MonoBehaviour
 {
-    class Player
-    {
-        public CharacterController Controller
-        {  get; set; }
+    public GameObject playerObject
+    {  get; set; }
 
-        public float Speed
-        { get; set; }
+    public float Speed
+    { get; set; }
 
-        public GameObject LookingAt
-        { get; set; }
-    }
+    public GameObject LookingAt
+    { get; set; }
 }

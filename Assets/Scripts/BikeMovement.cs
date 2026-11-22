@@ -4,11 +4,12 @@ using UnityEngine;
 public class BikeMovement : MonoBehaviour
 {
     // Create a bike object
-    Bike bike = new Bike();
+    Bike bike;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        bike = gameObject.AddComponent<Bike>();
         bike.Speed = 18f;
         bike.Controller = gameObject.GetComponent<CharacterController>();
     }
@@ -19,8 +20,18 @@ public class BikeMovement : MonoBehaviour
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
 
-        // Create a V3 which equals transform right times'd by x and same with forward by z
-        Vector3 move = transform.right * x + transform.forward * z;
+        // Create a V3 which equals transform forward times'd by z
+        Vector3 move = transform.forward * z;
+
+        if (x > 0)
+        {
+            bike.Controller.transform.Rotate(Vector3.up * Time.deltaTime * 30f);
+        }
+        else if (x < 0)
+        {
+            bike.Controller.transform.Rotate(Vector3.up * Time.deltaTime * -30f);
+        }
+
 
         // Move the controller by the vector, move speed, and deltatime
         bike.Controller.Move(move * bike.Speed * Time.deltaTime);

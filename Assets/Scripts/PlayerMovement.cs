@@ -4,16 +4,15 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
     // Create a player object
-    Player player = new Player();
+    Player player;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        player = gameObject.AddComponent<Player>();
+        player.playerObject = gameObject;
         // Set the speed of the character
         player.Speed = 12f;
-
-        // Set the character controller automatically
-        player.Controller = gameObject.GetComponent<CharacterController>();
     }
 
     // Update is called once per frame
@@ -27,6 +26,6 @@ public class PlayerMovement : MonoBehaviour
         Vector3 move = transform.right * x + transform.forward * z;
 
         // Move the controller by the vector, move speed, and deltatime
-        player.Controller.Move(move * player.Speed * Time.deltaTime);
+        player.playerObject.GetComponent<CharacterController>().Move(move * player.Speed * Time.deltaTime);
     }
 }
