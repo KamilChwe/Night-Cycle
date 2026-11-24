@@ -1,45 +1,51 @@
-﻿using System;
+﻿using Assets.Scripts;
+using System;
 using UnityEngine;
 
 public class Bike : MonoBehaviour, IInteractable
 {
-    Highlight highlight = new Highlight();
-
     public string InteractMessage => interactMessage;
 
     [SerializeField] string interactMessage;
 
-    [SerializeField] Camera bikeCamera;
+    [SerializeField] public GameObject seat;
 
-    public CharacterController Controller
+    public CharacterController controller
     { get; set; }
 
     public float Speed
     { get; set; }
 
-    bool onBike = false;
-
-    public void Interact()
+    public void Interact(GameObject player)
     {
-        Debug.Log("You got on the bike");
-        if (!onBike)
+        if (!player.GetComponent<Player>().onBike)
         {
-            bikeCamera.gameObject.SetActive(true);
-            GameObject player = GameObject.Find("Player").gameObject;
-            player.SetActive(false);
-            transform.GetComponent<BikeMovement>().enabled = true;
-            onBike = true;
+            GetOnBike(player);
         }
         else
         {
-            bikeCamera.gameObject.SetActive(false);
-            GameObject player = GameObject.Find("Player").gameObject;
-            Transform exit = this.transform.Find("Exit");
-            player.transform.position = new Vector3(exit.position.x, exit.position.y, exit.position.z);
-            player.SetActive(true);
-            transform.GetComponent<BikeMovement>().enabled = false;
-            onBike = false;
+            GetOffBike(player);
         }
+    }
+
+    void GetOnBike(GameObject player)
+    {
+        Debug.Log("You got on the bike");
+        player.GetComponent<CharacterController>().enabled = false;
+        player.GetComponent<PlayerMovement>().enabled = false;
+        player.transform.position = seat.transform.position;
+        gameObject.GetComponent<BikeMovement>().enabled = true;
+        player.GetComponent<Player>().onBike = true;
+    }
+
+    void GetOffBike(GameObject player)
+    {
+        Debug.Log("You got off the bike");
+        player.GetComponent<CharacterController>().enabled = true;
+        player.GetComponent<PlayerMovement>().enabled = true;
+        player.transform.position = new Vector3(seat.transform.position.x + 1.5f, 1, seat.transform.position.z);
+        gameObject.GetComponent<BikeMovement>().enabled = false;
+        player.GetComponent<Player>().onBike = false;
     }
 }
 

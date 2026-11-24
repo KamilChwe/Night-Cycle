@@ -9,4 +9,7 @@ public class Player : MonoBehaviour
 
     public GameObject LookingAt
     { get; set; }
+
+    public bool onBike
+    { get; set; }
 }

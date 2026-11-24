@@ -1,15 +1,17 @@
 using Assets.Scripts;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] AudioClip dFootStep;
     // Create a player object
     Player player;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        player = gameObject.AddComponent<Player>();
+        player = GetComponent<Player>();
         player.playerObject = gameObject;
         // Set the speed of the character
         player.Speed = 12f;
@@ -27,5 +29,17 @@ public class PlayerMovement : MonoBehaviour
 
         // Move the controller by the vector, move speed, and deltatime
         player.playerObject.GetComponent<CharacterController>().Move(move * player.Speed * Time.deltaTime);
+
+
+
+        if (x != 0 || z != 0)
+        {
+            if (GameObject.Find("SFXObject(Clone)") != null)
+            {
+                return;
+            }
+            AudioController.instance.playAudio(dFootStep, gameObject.transform, 0.3f);
+        }
+
     }
 }

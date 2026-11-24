@@ -14,13 +14,17 @@ namespace Assets.Scripts
         [SerializeField] LayerMask interactablesMask;
 
         Transform lookingAt;
-        Transform lookedAt = null;
+        Transform highlighted = null;
+
+        // Script References
+        Player player;
         Highlight highlight;
 
         IInteractable currentInteractable;
 
         private void Start()
         {
+            player = GetComponent<Player>();
             highlight = gameObject.AddComponent<Highlight>();
         }
 
@@ -61,20 +65,21 @@ namespace Assets.Scripts
         {
             if(Keyboard.current.eKey.wasPressedThisFrame && currentInteractable != null)
             {
-                currentInteractable.Interact();
+                interactionText.text = string.Empty;
+                highlight.DisableOutline(highlighted.gameObject);
+                currentInteractable.Interact(player.playerObject);
             }
         }
 
         void HighlightInteractable()
         {
-            if(lookedAt != null && lookedAt == null)
+            if(highlighted != null && lookingAt == null)
             {
-                highlight.DisableOutline(lookedAt.gameObject);
-                return;
+                highlight.DisableOutline(highlighted.gameObject);
             }
             if(lookingAt != null)
             {
-                lookedAt = lookingAt;
+                highlighted = lookingAt;
                 highlight.EnableOutline(lookingAt.gameObject);
             }
         }
