@@ -1,6 +1,4 @@
-﻿using Assets.Scripts;
-using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Bike : MonoBehaviour, IInteractable
 {
@@ -18,7 +16,7 @@ public class Bike : MonoBehaviour, IInteractable
 
     public void Interact(GameObject player)
     {
-        if (!player.GetComponent<Player>().onBike)
+        if (!player.GetComponent<Player>().OnBike)
         {
             GetOnBike(player);
         }
@@ -32,20 +30,18 @@ public class Bike : MonoBehaviour, IInteractable
     {
         Debug.Log("You got on the bike");
         player.GetComponent<CharacterController>().enabled = false;
-        player.GetComponent<PlayerMovement>().enabled = false;
         player.transform.position = seat.transform.position;
         gameObject.GetComponent<BikeMovement>().enabled = true;
-        player.GetComponent<Player>().onBike = true;
+        player.GetComponent<Player>().OnBike = true;
     }
 
     void GetOffBike(GameObject player)
     {
         Debug.Log("You got off the bike");
         player.GetComponent<CharacterController>().enabled = true;
-        player.GetComponent<PlayerMovement>().enabled = true;
         player.transform.position = new Vector3(seat.transform.position.x + 1.5f, 1, seat.transform.position.z);
         gameObject.GetComponent<BikeMovement>().enabled = false;
-        player.GetComponent<Player>().onBike = false;
+        player.GetComponent<Player>().OnBike = false;
     }
 }
 

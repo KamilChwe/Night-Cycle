@@ -1,9 +1,13 @@
 using UnityEngine;
 
+// TODO - CONVERT TO PHYSICS/VELOCITY BASED MOVEMENT
 public class BikeMovement : MonoBehaviour
 {
     // Create a bike object
     Bike bike;
+
+    [SerializeField] AudioClip pedaling;
+    [SerializeField] AudioClip coasting;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,10 +19,12 @@ public class BikeMovement : MonoBehaviour
         bike.Speed = 18f;
         bike.controller = gameObject.GetComponent<CharacterController>();
     }
-
+    // TODO IMPLEMENT NEW INPUT SYSTEM
     void FixedUpdate()
     {
         MoveBike();
+
+        AudioController.instance.deleteAudio();
     }
 
     // Lets the player move the bike
@@ -48,8 +54,13 @@ public class BikeMovement : MonoBehaviour
 
         // Move the controller by the vector, move speed, and deltatime
         bike.controller.Move(move * bike.Speed * Time.deltaTime);
+        if (GameObject.Find("SFXObject(Clone)") != null)
+        {
+            return;
+        }
         TeleportPlayer();
         ResetBikeLean();
+        AudioController.instance.playAudioLoop(coasting, gameObject.transform, 0.5f);
     }
 
     void TeleportPlayer()

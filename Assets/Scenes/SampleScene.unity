@@ -810,6 +810,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 042ae0edb04f6854ba59403b31a48565, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BikeMovement
+  pedaling: {fileID: 0}
+  coasting: {fileID: 8300000, guid: 27ffdac6efcf42b4bbfbed8010b7da40, type: 3}
 --- !u!114 &1097519355
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1063,8 +1065,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1340216134}
   - component: {fileID: 1340216133}
-  - component: {fileID: 1340216132}
-  - component: {fileID: 1340216131}
   - component: {fileID: 1340216135}
   m_Layer: 3
   m_Name: Player
@@ -1073,37 +1073,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1340216131
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1340216130}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a00cd34d9660114b9e1b70f421aafef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
-  playerCamera: {fileID: 1774947086}
-  interactionText: {fileID: 1205383413}
-  interactionDistance: 5
-  interactablesMask:
-    serializedVersion: 2
-    m_Bits: 128
---- !u!114 &1340216132
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1340216130}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 80a46d554633bdd47a8769b856756a8d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  dFootStep: {fileID: 8300000, guid: 9026e29a2e207954a9ae48a990c435cf, type: 3}
 --- !u!143 &1340216133
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1155,9 +1124,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1340216130}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84da3d388d125564986fef93493f4b1a, type: 3}
+  m_Script: {fileID: 11500000, guid: 80a46d554633bdd47a8769b856756a8d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  speed: 12
+  jumpForce: 9
+  gravity: 20
 --- !u!1 &1705736429
 GameObject:
   m_ObjectHideFlags: 0

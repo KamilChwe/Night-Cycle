@@ -1,45 +1,47 @@
-using Assets.Scripts;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] AudioClip dFootStep;
-    // Create a player object
-    Player player;
+    [SerializeField] private float speed = 8f;
+    [SerializeField] private float jumpForce = 9f;
+    [SerializeField] private float gravity = 20f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private CharacterController controller;
+
+    private InputAction moveInput;
+    private InputAction jumpInput;
+
+    private Vector3 moveDirection = Vector3.zero;
+
+    private float lookAngle = 0f;
+
+    private void Start()
     {
-        player = GetComponent<Player>();
-        player.playerObject = gameObject;
-        // Set the speed of the character
-        player.Speed = 12f;
+        controller = GetComponent<CharacterController>();
+
+        moveInput = InputSystem.actions.FindAction("Move");
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        // Get the input from both Axis and the to corresponding variables
-        float x = Input.GetAxis("Horizontal");
-        float z = Input.GetAxis("Vertical");
+        Vector2 moveVector = moveInput.ReadValue<Vector2>();
 
-        // Create a V3 which equals transform right times'd by x and same with forward by z
-        Vector3 move = transform.right * x + transform.forward * z;
+        HandleMovement(moveVector);
+    }
 
-        // Move the controller by the vector, move speed, and deltatime
-        player.playerObject.GetComponent<CharacterController>().Move(move * player.Speed * Time.deltaTime);
+    private void HandleMovement(Vector2 moveVector)
+    {
+        Vector3 forward = transform.TransformDirection(Vector3.forward);
+        Vector3 right = transform.TransformDirection(Vector3.right);
 
+        float oldY = moveDirection.y;
 
+        Vector2 newSpeed = new Vector2(moveVector.y * speed, moveVector.x * speed);
 
-        if (x != 0 || z != 0)
-        {
-            if (GameObject.Find("SFXObject(Clone)") != null)
-            {
-                return;
-            }
-            AudioController.instance.playAudio(dFootStep, gameObject.transform, 0.3f);
-        }
+        moveDirection = (forward * newSpeed.x) + (right * newSpeed.y);
+        moveDirection.y = oldY;
 
+        controller.Move(moveDirection * Time.deltaTime);
     }
 }
